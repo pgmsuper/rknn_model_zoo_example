@@ -1,0 +1,22 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Build output
+build/
+build_*/
+
+# Local conversion and quantization output
+normal_quantization_analysis/
+coco-val2017-mini500/
+*.log
+main_graph.data
+main_graph.json
+main_graph.quantization.cfg*
+dataset_rknn_resolved.txt
+pure_dataset_*.txt
+
+# Local credentials
+.env
+.env.*
+!.env.example

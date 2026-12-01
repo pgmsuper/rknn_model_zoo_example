@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOLOv8 Pose Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">RV1126 / RKNN</p>
+      <h1>YOLOv8 Pose Monitor</h1>
+    </div>
+    <div class="status"><span id="statusDot"></span><span id="statusText">未启动</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="canvas-wrap">
+        <video id="camera" autoplay playsinline muted></video>
+        <img id="uploadedImage" alt="上传的图片" hidden>
+        <canvas id="overlay"></canvas>
+        <div id="emptyState">点击“启动摄像头”或“上传图片”开始识别</div>
+      </div>
+      <div class="controls">
+        <button id="startButton">启动摄像头</button>
+        <button id="uploadButton" class="secondary" type="button">上传图片</button>
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <button id="stopButton" class="secondary" disabled>停止</button>
+        <label>质量 <input id="quality" type="range" min="0.35" max="0.9" step="0.05" value="0.65"></label>
+        <label>间隔 <input id="interval" type="range" min="100" max="1000" step="50" value="250"><span id="intervalValue">250 ms</span></label>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-heading">
+        <h2>推理信息</h2>
+        <span id="detectionCount">0 人</span>
+      </div>
+      <dl class="metrics">
+        <div><dt>FPS</dt><dd id="fps">-</dd></div>
+        <div><dt>预处理</dt><dd id="preprocess">-</dd></div>
+        <div><dt>模型推理</dt><dd id="inference">-</dd></div>
+        <div><dt>后处理</dt><dd id="postprocess">-</dd></div>
+        <div><dt>服务端总耗时</dt><dd id="total">-</dd></div>
+        <div><dt>请求往返</dt><dd id="roundtrip">-</dd></div>
+      </dl>
+      <div class="panel-heading list-heading"><h2>检测结果</h2></div>
+      <div id="detections" class="detections"><p class="muted">暂无检测结果</p></div>
+      <p class="hint">支持摄像头实时识别，也可以上传 JPG、PNG 等图片进行单次识别。</p>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
